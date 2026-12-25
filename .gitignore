@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.env
+.DS_Store
+data/raw/
+data/processed/
+data/images/
+data/embeddings/
+*.parquet
+*.npy
+*.pt
+*.pkl
+*.db
+!tests/fixtures/*

@@ -1,0 +1,43 @@
+[project]
+name = "gougle-style"
+version = "0.1.0"
+description = "Hybrid Fashion AI Recommendation System: Classic ML (ALS, Two-Tower, LightGBM) + Multimodal Embeddings + Decision Models (Bandit, Slate Optimizer) + LLM"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "pandas>=2.2",
+    "pyarrow>=18.0",
+    "duckdb>=1.1",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.5",
+    "implicit>=0.7.2",
+    "torch>=2.5",
+    "open-clip-torch>=2.29",
+    "pillow>=10.4",
+    "requests>=2.32",
+    "huggingface-hub>=0.26",
+    "google-genai>=1.10",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["style_data*", "style_models*", "style_decision*", "style_llm*", "style_api*", "eval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

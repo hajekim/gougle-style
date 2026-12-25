@@ -1,0 +1,61 @@
+{
+  "experiment": "exp5_multimodal_and_cloud_tco",
+  "sample_size": 60,
+  "vertex_stats": {
+    "model": "gemini-embedding-2-preview",
+    "location": "us-central1",
+    "num_items": 60,
+    "dim": 768,
+    "p50_ms": 659.3,
+    "p95_ms": 793.9,
+    "mean_ms": 740.2
+  },
+  "embedding_comparison": [
+    {
+      "engine": "openclip:ViT-B-32 (local MPS)",
+      "dim": 512,
+      "same_category_p@5": 0.5233,
+      "same_season_p@5": 0.4233,
+      "same_brand_p@5": 0.01,
+      "encode_p50_ms": 4.8
+    },
+    {
+      "engine": "vertex:gemini-embedding-2-preview",
+      "dim": 768,
+      "same_category_p@5": 0.5467,
+      "same_season_p@5": 0.47,
+      "same_brand_p@5": 0.0133,
+      "encode_p50_ms": 659.3
+    }
+  ],
+  "tco_matrix": [
+    {
+      "architecture": "Serverless Hybrid (Cloud Run + In-Memory/Firestore + LightGBM + Async 10% LLM)",
+      "serving_p95_ms": "35-65 ms",
+      "idle_floor_usd_mo": 0.0,
+      "monthly_1m_req_usd": 92.0,
+      "best_fit": "1만-10만 SKU, 트래픽 변동이 큰 패션 커머스 (유휴 비용 0원)"
+    },
+    {
+      "architecture": "Managed Vector + ML (Cloud Run + Vector Search 2.0 + LightGBM + Triggered 10% LLM)",
+      "serving_p95_ms": "45-85 ms",
+      "idle_floor_usd_mo": 0.0,
+      "monthly_1m_req_usd": 165.0,
+      "best_fit": "10만-100만+ SKU, 사용량 기반 ANN 확장 필요 환경"
+    },
+    {
+      "architecture": "Full Enterprise Managed (Classic Vector Search + Feature Store + BQML Enterprise Slots)",
+      "serving_p95_ms": "30-60 ms",
+      "idle_floor_usd_mo": 420.0,
+      "monthly_1m_req_usd": 680.0,
+      "best_fit": "수백만 SKU, 24/7 상시 고QPS 대형 이커머스 (전용 VM 상시 가동 정당화)"
+    },
+    {
+      "architecture": "Pure-LLM Online Rerank (100% Feed Calls via Gemini 3.5-flash-lite)",
+      "serving_p95_ms": "1,300-1,700 ms",
+      "idle_floor_usd_mo": 0.0,
+      "monthly_1m_req_usd": 1150.0,
+      "best_fit": "비권장 (지연·비용 과다; PDP 코디·에이전트 트리거 경로에만 제한 사용)"
+    }
+  ]
+}

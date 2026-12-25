@@ -1,0 +1,74 @@
+{
+  "experiment": "exp3_llm_role_and_limits",
+  "num_sessions": 20,
+  "results": [
+    {
+      "mode": "lightgbm_only",
+      "ndcg@10": 0.31829,
+      "recall@10": 0.50167,
+      "season_fit@10": 0.69028,
+      "latency_p50_ms": 1.2,
+      "latency_p95_ms": 1.2,
+      "cost_per_1m_req_2026_usd": 0.0,
+      "cost_per_1m_req_2027_usd": 0.0
+    },
+    {
+      "mode": "llm_direct_top40_lite",
+      "ndcg@10": 0.12814,
+      "recall@10": 0.16333,
+      "season_fit@10": 0.81472,
+      "latency_p50_ms": 1407.3,
+      "latency_p95_ms": 1557.8,
+      "cost_per_1m_req_2026_usd": 1277.43,
+      "cost_per_1m_req_2027_usd": 1277.43
+    },
+    {
+      "mode": "lgbm_plus_gemini_35_lite_rerank",
+      "ndcg@10": 0.27102,
+      "recall@10": 0.43667,
+      "season_fit@10": 0.85061,
+      "latency_p50_ms": 1323.9,
+      "latency_p95_ms": 1662.8,
+      "cost_per_1m_req_2026_usd": 985.59,
+      "cost_per_1m_req_2027_usd": 985.59
+    },
+    {
+      "mode": "lgbm_plus_gemini_38_flash_rerank",
+      "ndcg@10": 0.26215,
+      "recall@10": 0.47833,
+      "season_fit@10": 0.89956,
+      "latency_p50_ms": 2908.4,
+      "latency_p95_ms": 4316.4,
+      "cost_per_1m_req_2026_usd": 1770.97,
+      "cost_per_1m_req_2027_usd": 3541.95
+    }
+  ],
+  "offline_tagging_benchmark": {
+    "model_id": "gemini-3.5-flash-lite",
+    "requested_count": 20,
+    "tagged_count": 20,
+    "latency_ms": 4433.3,
+    "cost_per_batch_usd": 0.004365,
+    "cost_per_10k_items_usd": 2.18
+  },
+  "sample_reasons": [
+    {
+      "user_id": "AE47WZ7XAEDFFIMY5ZV7MP5EKCNQ",
+      "month": 3,
+      "reasons": {
+        "B0BLXPNPQV": "3월 서울의 쌀쌀한 날씨에 입기 좋은 따뜻한 풀집 플리스입니다.",
+        "B08513YB2T": "편안하게 착용할 수 있는 사계절용 클래식 클로그입니다.",
+        "B071CVH7VW": "편안한 착용감과 지지력을 제공하는 사계절용 여성 언더웨어입니다."
+      }
+    },
+    {
+      "user_id": "AE4H7KG7PJN34SAIZMLUOIYPQSCA",
+      "month": 12,
+      "reasons": {
+        "B09ZHN35YL": "여성용 스니커즈로 사용자 선호 카테고리와 잘 맞습니다.",
+        "B086DWC5BN": "12월 겨울 날씨에 어울리는 따뜻한 패딩 베스트입니다.",
+        "B09DKQ9249": "겨울철에 활용하기 좋은 도톰한 후드 집업 자켓입니다."
+      }
+    }
+  ]
+}
